@@ -72,7 +72,10 @@ def render_focus(d) -> str:
 def counts(d) -> dict:
     p = d["publications"]
     return {
-        "published_accepted": len(p["published"]) + len(p["accepted"]),
+        # a record marked "counted": false is listed but left out of the
+        # published/accepted count until the owner decides (source of truth)
+        "published_accepted": sum(1 for x in p["published"] + p["accepted"]
+                                  if x.get("counted", True)),
         # ICORE A* is a venue-level ranking, so count distinct venues, not papers
         "a_star": len({x["venue"] for x in p["published"] + p["accepted"] if x.get("rank") == "ICORE A*"}),
         "under_review": len(p["under_review"]),
@@ -117,7 +120,8 @@ def render_current(d) -> str:
 
 def _pub_article(p) -> str:
     body = f'      <h3 class="pub-title">{esc(p["title"])}</h3>\n'
-    body += f'      <div class="pub-authors">{authors_html(p["authors"], p["me"])}</div>\n'
+    if p.get("authors"):     # absent only while "authors_pending" (list not yet recorded)
+        body += f'      <div class="pub-authors">{authors_html(p["authors"], p["me"])}</div>\n'
     body += f'      <div class="pub-tags">{esc(p["tags"])}</div>'
     if p.get("contribution"):
         body += (f'\n      <p class="pub-contrib"><span class="k">Contribution</span>'
@@ -162,7 +166,7 @@ def _peer_reviewed(d) -> list:
     return sorted(p["published"] + p["accepted"], key=lambda x: (
         -int(x["year"]),
         x.get("rank") != "ICORE A*",
-        not x["authors"].startswith(x["me"]),
+        not (x.get("authors") and x["authors"].startswith(x["me"])),
     ))
 
 
@@ -324,6 +328,8 @@ def render_resume_jsonld(d) -> str:
     # Under-review work is omitted (no public venue/link to cite).
     graph = [_person_node(d)]
     for p in d["publications"]["published"] + d["publications"]["accepted"]:
+        if p.get("authors_pending"):
+            continue    # nothing citable yet: no author list, not yet published
         art = {
             "@type": "ScholarlyArticle",
             "name": p["title"],
@@ -346,7 +352,9 @@ def render_resume_jsonld(d) -> str:
 # out of step with the data (e.g. "6 PUB / 1 ACC / 5 REVIEW"). Generated now.
 def render_pub_count(d) -> str:
     p = d['publications']
-    parts = [f"{len(p['published'])} PUB", f"{len(p['accepted'])} ACC",
+    def n(grp):
+        return sum(1 for x in p[grp] if x.get("counted", True))
+    parts = [f"{n('published')} PUB", f"{n('accepted')} ACC",
              f"{len(p['under_review'])} REVIEW"]
     sep = ' ' + MIDDOT + ' '
     return f'<span class="tag">{sep.join(parts)}</span>'
@@ -427,6 +435,9 @@ def validate(d: dict) -> list[str]:
             # an under-review venue may be withheld on purpose
             if field == "venue" and p.get("status") == "under_review":
                 continue
+            # the author list may be pending (not yet in the source of truth)
+            if field in ("authors", "me") and p.get("authors_pending"):
+                continue
             if not p.get(field):
                 errs.append(f"publication missing '{field}': {p.get('title', '?')}")
         # year required for published/accepted; may be null (dash) while under review
@@ -434,6 +445,8 @@ def validate(d: dict) -> list[str]:
             errs.append(f"published/accepted publication missing year: {p.get('title')}")
         if p.get("status") not in STATUS_LABEL:
             errs.append(f"bad status '{p.get('status')}': {p.get('title')}")
+        if p.get("authors_pending") and p.get("authors"):
+            errs.append(f"authors_pending set but authors given: {p.get('title')}")
         if p.get("me") and p["me"] not in p.get("authors", ""):
             errs.append(f"author '{p['me']}' not in author list: {p['title']}")
         t = p.get("title")
