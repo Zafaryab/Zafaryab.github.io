@@ -141,11 +141,11 @@
         "links": [{ "label": "arXiv", "href": "https://arxiv.org/abs/2607.17550" }]
       },
       {
-        "_note": "A3 (source_of_truth.md section 4.2, section 20 #39). Accepted for oral presentation: never 'published' before a proceedings/digest entry, never 'presented' before the session. Venue exactly 'GOMACTech-27', not expanded. Author list and order not recorded yet (section 22), so authors_pending and no author line; no author-position claim. Counted toward published/accepted (10): owner's decision, 2026-12-02.",
+        "_note": "A3 (source_of_truth.md section 4.2, section 20 #39). Accepted for oral presentation: never 'published' before a proceedings/digest entry, never 'presented' before the session. Venue exactly 'GOMACTech-27', not expanded. Authors (owner 1st of 5, same five as BLADE) from content/publications/accepted/gomactech.tex, owner 2026-12-02. Counted toward published/accepted (10): owner's decision, 2026-12-02.",
         "year": "2027", "venue": "GOMACTech-27",
         "title": "Bit-level parameter faults in quantized LLM models: A study on semantic output degradation",
-        "authors_pending": true,
-        "tags": "AI Model Security / Quantized LLM Faults", "status": "accepted",
+        "authors": "Haider, Z., Rahman, M. H., Moeykens, S., Devabhaktuni, V., & Chakraborty, P.",
+        "me": "Haider, Z.", "tags": "AI Model Security / Quantized LLM Faults", "status": "accepted",
         "note": { "k": "Oral presentation:", "text": "Session 15, Paper No. 15.3; scheduled for March 24, 2027." }
       }
     ],

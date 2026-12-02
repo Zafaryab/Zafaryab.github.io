@@ -336,7 +336,8 @@ def render_resume_jsonld(d) -> str:
             "author": p["authors"],
             "isPartOf": {"@type": "Periodical", "name": p["venue"]},
         }
-        if p.get("year"):
+        # accepted is not published (source_of_truth.md section 20): no publication date yet
+        if p.get("year") and p["status"] == "published":
             art["datePublished"] = str(p["year"])
         # cite the paper itself - a Demo link is about the work, not the article,
         # so it is not a valid ScholarlyArticle url
