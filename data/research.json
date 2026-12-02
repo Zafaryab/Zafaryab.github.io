@@ -163,6 +163,48 @@
         "authors": "Rahman, M. H., Haider, Z., Mahfuz, T., Al Nomaan Nafi, A., & Chakraborty, P.",
         "me": "Haider, Z.", "tags": "Multi-Agent LLM Harm / Harm Amplification", "status": "under_review",
         "homepage": { "order": 8, "code": "HARP", "summary": "How agents in multi-agent LLM systems behave after a compromise — and how local failures propagate into system-level harm." }
+      },
+      {
+        "_note": "R3 (source_of_truth.md section 4.3). Venue deliberately absent (section 20 #37). Order follows the master and academic CVs: BLADE, HARP, R3-R8.",
+        "year": null,
+        "title": "When one-step grid decisions fall short: An AC study of topology rankings across horizons",
+        "authors": "Haider, Z., Al Nomaan Nafi, A., Cui, C., Zhu, L., & Chakraborty, P.",
+        "me": "Haider, Z.", "tags": "Power Systems / Grid Topology Decisions", "status": "under_review"
+      },
+      {
+        "_note": "R4 (source_of_truth.md section 4.3). Venue deliberately absent (section 20 #37).",
+        "year": null,
+        "title": "Adversarial robustness of a grid foundation model's feasibility screen: A physics-verified evaluation",
+        "authors": "Cui, C., Haider, Z., Chakraborty, P., & Zhu, L.",
+        "me": "Haider, Z.", "tags": "Adversarial ML / Grid Foundation Models", "status": "under_review"
+      },
+      {
+        "_note": "R5 (source_of_truth.md section 4.3). Venue deliberately absent (section 20 #37).",
+        "year": null,
+        "title": "GRIDFLIP: Logical-flip attacks on learning-based microgrid restoration agents",
+        "authors": "Parvin, S., Al Nomaan Nafi, A., Haider, Z., Li, H., & Chakraborty, P.",
+        "me": "Haider, Z.", "tags": "AI Security / Microgrid Restoration Agents", "status": "under_review"
+      },
+      {
+        "_note": "R6 (source_of_truth.md section 4.3). Venue deliberately absent (section 20 #37).",
+        "year": null,
+        "title": "DualShield: A unified optimization framework for protecting DNNs against joint input and weight space threats",
+        "authors": "Al Nomaan Nafi, A., Haider, Z., Rakin, A. S., & Chakraborty, P.",
+        "me": "Haider, Z.", "tags": "Adversarial Robustness / Joint Input & Weight Threats", "status": "under_review"
+      },
+      {
+        "_note": "R7 (source_of_truth.md section 4.3). Venue deliberately absent (section 20 #37).",
+        "year": null,
+        "title": "GeoFault: Bit-level integrity attacks on quantized vector databases",
+        "authors": "Suha, T., Haider, Z., Yao, F., & Chakraborty, P.",
+        "me": "Haider, Z.", "tags": "AI Model Security / Vector Database Integrity", "status": "under_review"
+      },
+      {
+        "_note": "R8 (source_of_truth.md section 4.3). Venue deliberately absent (section 20 #37). Title supplied in capitals; shown in the portal's sentence case.",
+        "year": null,
+        "title": "GEAR: G-code evidence-grounded agentic reasoning for pre-print verification in fused filament fabrication",
+        "authors": "Rahman, M. H., Haider, Z., Abeyrathne, D., Helten, B., Dagher, H., & Chakraborty, P.",
+        "me": "Haider, Z.", "tags": "Agentic AI / Additive Manufacturing Verification", "status": "under_review"
       }
     ],
     "_shelved_comment": "Records parked here are ignored by scripts/build_research.py - they render nowhere and count toward nothing. Kept in source so the work is not lost.",
