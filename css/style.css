@@ -1055,16 +1055,34 @@ details.fold .fold-body{ padding: var(--s-module); }
   border-color: var(--green-muted);
   background: color-mix(in srgb, var(--green) 8%, transparent);
 }
-.tl-note{
+/* teaching: full-width footer row joined to the bottom of the course table */
+.tlist:has(+ .tl-foot){ border-bottom: 0; border-radius: var(--r) var(--r) 0 0; }
+.tl-foot{
   display: flex;
-  gap: .6rem;
+  gap: .75rem;
   align-items: baseline;
-  margin: var(--s-related) 0 0;
+  margin: 0;
+  padding: .85rem 1.1rem;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--r) var(--r);
+  background: var(--bg-secondary);
   font-size: .9rem;
-  max-width: 75ch;
+  color: var(--text-secondary);
 }
-.tl-note > i{ color: var(--cyan); flex: 0 0 auto; }
-.tl-note .link-u{ white-space: nowrap; }
+.tl-foot .k{
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4rem;
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.tl-foot .k i{ color: var(--cyan); }
+.tl-foot .link-u{ white-space: nowrap; }
 
 /* teaching: MOOC panel — course line, one tile per recorded module, roles */
 .mooc-course{
